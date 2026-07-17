@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BookCategory extends Model
 {
-    protected $fillable = [''];
+    protected $table = 'book_categories';
+
+    protected $fillable = ['name'];
 }

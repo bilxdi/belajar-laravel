@@ -13,8 +13,20 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->string('cover');
+
+            $table->unsignedBigInteger('category_id');
+            $table->foreign('category_id')
+                ->references('id')
+                ->on('book_categories')
+                ->cascadeOnDelete();
+
+            $table->string('author');
+            $table->text('synopsis');
             $table->timestamps();
         });
+
     }
 
     /**
